@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>AI面接</title>
+<style>
+body { font-family: sans-serif; padding: 30px; }
+button { padding: 10px 20px; margin-top: 10px; }
+#question { margin-top: 20px; font-weight: bold; }
+textarea { width: 100%; height: 100px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+
+<h1>AI面接</h1>
+
+
+<button id="startBtn">面接を開始する</button>
+
+
+<div id="question"></div>
+
+
+<textarea id="answer" placeholder="ここに回答を入力してください"></textarea>
+<br />
+<button id="sendBtn">回答を送信</button>
+
+
+<script>
+const API_BASE = "https://api.example.com"; // 後でAzure APIに変更
+let sessionId = null;
+
+
+document.getElementById("startBtn").onclick = async () => {
+// 仮データ（API未接続）
+sessionId = "demo-session";
+document.getElementById("question").innerText = "自己紹介をしてください。";
+};
+
+
+document.getElementById("sendBtn").onclick = async () => {
+const answer = document.getElementById("answer").value;
+if (!answer) return alert("回答を入力してください");
+
+
+// 仮動作（API未接続）
+document.getElementById("question").innerText = "志望動機を教えてください。";
+document.getElementById("answer").value = "";
+};
+</script>
+
+
+</body>
+</html>
